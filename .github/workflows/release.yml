@@ -1,0 +1,54 @@
+name: Publish tdesk release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        default: v1.5.5-tdesk1
+      windows_run:
+        description: Windows build run id
+      macos_run:
+        description: macOS build run id
+      android_run:
+        description: Android build run id
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p dl out
+          for run in "${{ inputs.windows_run }}" "${{ inputs.macos_run }}" "${{ inputs.android_run }}"; do
+            [ -n "$run" ] || continue
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -D "dl/$run" -p 'tdesk-*'
+          done
+          find dl -type f | sort
+      - name: Rename files
+        run: |
+          set -e
+          shopt -s globstar nullglob
+          for f in dl/**/*.exe; do cp "$f" out/tdesk-windows.exe; done
+          for d in dl/*/tdesk-macos-*; do
+            arch=${d##*tdesk-macos-}
+            for f in "$d"/*.dmg; do cp "$f" "out/tdesk-mac-$arch.dmg"; done
+          done
+          for d in dl/*/tdesk-android-*; do
+            arch=${d##*tdesk-android-}
+            for f in "$d"/*.apk; do cp "$f" "out/tdesk-android-$arch.apk"; done
+          done
+          cd out && sha256sum * | tee SHA256SUMS.txt && ls -la
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          tag="${{ inputs.tag }}"
+          gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --title "tdesk $tag" --notes "Branded tdesk builds (server desk.tsaleh.com preset). Unsigned."
+          gh release upload "$tag" out/* -R "$GITHUB_REPOSITORY" --clobber
