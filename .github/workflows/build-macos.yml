@@ -359,7 +359,16 @@ jobs:
 
     - name: Install build runtime
       run: |
-        brew install llvm create-dmg
+        if [ "${{ matrix.job.arch }}" = "x86_64" ]; then
+          # Homebrew no longer ships Intel bottles, so `brew install llvm` builds
+          # llvm and all its dependencies from source (well over an hour).
+          # The build uses Xcode's clang, so on Intel only install create-dmg,
+          # a shell script, straight from its release.
+          git clone --depth 1 --branch v1.2.2 https://github.com/create-dmg/create-dmg.git /tmp/create-dmg
+          sudo make -C /tmp/create-dmg install
+        else
+          brew install llvm create-dmg
+        fi
         # pkg-config is handled in a separate step, because it may be already installed by `macos-latest`(14.7.1) runner
         if command -v pkg-config &>/dev/null; then
             echo "pkg-config is already installed"
