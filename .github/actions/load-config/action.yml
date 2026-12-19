@@ -1,0 +1,24 @@
+name: 'Load tdesk config'
+description: 'Reads tdesk-config.json from the repository into the job environment and stashes the brand images'
+runs:
+  using: "composite"
+  steps:
+    - name: Load config
+      shell: python
+      env:
+        PYTHONUTF8: "1"
+      run: |
+        import json, os, base64, shutil
+        cfg = json.load(open('tdesk-config.json', encoding='utf-8'))
+        custom = cfg.pop('custom', {})
+        cfg['custom'] = base64.b64encode(json.dumps(custom).encode('ascii')).decode('ascii')
+        with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env_file:
+            for k, v in cfg.items():
+                if v != "":
+                    env_file.write(f"{k}={v}\n")
+        dst = os.path.join(os.environ['RUNNER_TEMP'], 'brand')
+        os.makedirs(dst, exist_ok=True)
+        for f in ('icon.png', 'logo.png'):
+            if os.path.exists(os.path.join('brand', f)):
+                shutil.copy(os.path.join('brand', f), os.path.join(dst, f))
+        print("Loaded", len(cfg), "settings; brand images in", dst)

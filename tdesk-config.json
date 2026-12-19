@@ -1,0 +1,48 @@
+{
+  "appname": "tdesk",
+  "filename": "tdesk",
+  "compname": "Tarek Saleh",
+  "androidappid": "com.tsaleh.tdesk",
+  "server": "desk.tsaleh.com",
+  "serverPort": "21116",
+  "key": "SnOoLHc4Fe6ayFB5WhvegKnsozUFBR3rOxlmZzB+aT4=",
+  "apiServer": "https://desk.tsaleh.com",
+  "urlLink": "https://tsaleh.com/tdesk/",
+  "downloadLink": "https://tsaleh.com/tdesk/",
+  "iconlink_url": "repo",
+  "iconlink_uuid": "brand",
+  "iconlink_file": "icon.png",
+  "logolink_url": "repo",
+  "logolink_uuid": "brand",
+  "logolink_file": "logo.png",
+  "privacylink_url": "false",
+  "privacylink_uuid": "",
+  "privacylink_file": "",
+  "themeColor": "B8862F",
+  "themeSurfaceLight": "F3EEE4",
+  "themeSurfaceDark": "0E1C42",
+  "themeMeColor": "E2B45A",
+  "delayFix": "true",
+  "xOffline": "false",
+  "hidecm": "false",
+  "removeNewVersionNotif": "true",
+  "update_public_key": "",
+  "rdgen": "none",
+  "custom": {
+    "conn-type": "both",
+    "app-name": "tdesk",
+    "override-settings": {
+      "custom-rendezvous-server": "desk.tsaleh.com",
+      "key": "SnOoLHc4Fe6ayFB5WhvegKnsozUFBR3rOxlmZzB+aT4=",
+      "api-server": "https://desk.tsaleh.com"
+    },
+    "default-settings": {
+      "theme": "dark",
+      "allow-darktheme": "Y",
+      "enable-file-transfer": "Y",
+      "enable-clipboard": "Y",
+      "enable-audio": "Y",
+      "enable-remote-restart": "Y"
+    }
+  }
+}
