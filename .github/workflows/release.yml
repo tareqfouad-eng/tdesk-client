@@ -34,6 +34,7 @@ jobs:
           set -e
           shopt -s globstar nullglob
           for f in dl/**/*.exe; do cp "$f" out/tdesk-windows.exe; done
+          for f in dl/**/tdesk*.msi; do cp "$f" out/tdesk-windows.msi; done
           for d in dl/*/tdesk-macos-*; do
             arch=${d##*tdesk-macos-}
             for f in "$d"/*.dmg; do cp "$f" "out/tdesk-mac-$arch.dmg"; done
